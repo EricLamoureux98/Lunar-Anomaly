@@ -60,6 +60,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _BlendAmount: 2.76
+    - _Metalness: 0
     - _NormalStrength: 1
     - _QueueControl: 0
     - _QueueOffset: 0

@@ -40,8 +40,12 @@ namespace LunarAnomaly.UI
                     currentEffectRoutine = StartCoroutine(ScreenToBlackRoutine());
                     break;
 
-                case ScreenEffectType.ToWhite:
-                    currentEffectRoutine = StartCoroutine(ScreenBlinkWhiteRoutine());
+                case ScreenEffectType.ShortToWhite:
+                    currentEffectRoutine = StartCoroutine(ScreenBlinkWhiteRoutine(effectType));
+                    break;
+                
+                case ScreenEffectType.LongToWhite:
+                    currentEffectRoutine = StartCoroutine(ScreenBlinkWhiteRoutine(effectType));
                     break;
                 
                 default:
@@ -67,7 +71,7 @@ namespace LunarAnomaly.UI
 
                 case ScreenEffectType.ShortBlink:
                     fadeInDuration = 0.1f;
-                    holdDuration = 0.15f;
+                    holdDuration = 0.2f;
                     fadeOutDuration = 0.5f;
                     break;
 
@@ -92,12 +96,23 @@ namespace LunarAnomaly.UI
             currentEffectRoutine = null;
         }
 
-        IEnumerator ScreenBlinkWhiteRoutine()
+        IEnumerator ScreenBlinkWhiteRoutine(ScreenEffectType effectType)
         {
             float fadeInDuration = 0.1f;
-            float holdDuration = 0.7f;
-            float fadeOutDuration = 0.5f;
+            float holdDuration = 0.4f;
+            float fadeOutDuration = 0.3f;
             bool useRealtime = false;
+
+            switch (effectType)
+            {
+                case ScreenEffectType.ShortToWhite:
+                    holdDuration = 0.2f;
+                    break;
+                
+                case ScreenEffectType.LongToWhite:
+                    holdDuration = 0.4f;
+                    break;
+            }
 
             screenFader.StartFadeToWhite(0f, 1f, fadeInDuration, useRealtime);
 
@@ -148,7 +163,8 @@ public enum ScreenEffectType
     Cinematic,
     LadderTeleport,
     StayBlack,
-    ToWhite
+    ShortToWhite,
+    LongToWhite
 }
 
 // Made add later

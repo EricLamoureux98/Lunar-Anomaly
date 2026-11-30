@@ -58,13 +58,13 @@ namespace LunarAnomaly.UI
         protected override void OnEnable()
         {
             base.OnEnable();
-            ProgressionManager.OnInterfaceLock += HandleInterfaceLock;
+            ProgressionManager.OnTerminalInterfaceLock += HandleInterfaceLock;
         }
 
         protected override void OnDisable()
         {
             base.OnDisable();
-            ProgressionManager.OnInterfaceLock -= HandleInterfaceLock;
+            ProgressionManager.OnTerminalInterfaceLock -= HandleInterfaceLock;
         }
 
         protected override void OnPanelShown()

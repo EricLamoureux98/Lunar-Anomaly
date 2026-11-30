@@ -35,7 +35,7 @@ namespace LunarAnomaly.Gameplay
         public static Action<bool> OnEnterAtmosphere;
         // To TerminalNotification
         public static event Action OnAirlockCycled;
-        // To AnomalyManager
+        // To HabitatSilhouetteAirlockCinematic
         public static event Action OnAirlockDoorClose;
 
         void Awake()

@@ -54,10 +54,9 @@ MonoBehaviour:
   - name: Mining
     sounds:
     - {fileID: 8300000, guid: cfae5f0632b722d45a2a7ebfa84aa5e4, type: 3}
-  - name: Ambience
+  - name: AmbientBanging
     sounds:
     - {fileID: 8300000, guid: 54f9a38c48b09a188ab18dcd21f264cd, type: 3}
-    - {fileID: 8300000, guid: ba83567931c26c881917e1f9fc7e923a, type: 3}
   - name: Music
     sounds:
     - {fileID: 8300000, guid: ad0d9a8736437904cbfbdbf963fe0760, type: 3}
@@ -163,6 +162,21 @@ MonoBehaviour:
   - name: AlienClick
     sounds:
     - {fileID: 8300000, guid: edcad44ccc02d912db0462c01fc0ef11, type: 3}
+  - name: WardNothingHere
+    sounds:
+    - {fileID: 8300000, guid: 383e5ba4e1eedfc35a5ed05923603d09, type: 3}
+  - name: WardLetItSeeYou
+    sounds:
+    - {fileID: 8300000, guid: 0564f9573ebd1c6a3922b1c547d51f45, type: 3}
+  - name: Voices
+    sounds:
+    - {fileID: 8300000, guid: f04beb88b744f76e482d3f2dfefaeaee, type: 3}
+  - name: AnomalyHighPitchShort
+    sounds:
+    - {fileID: 8300000, guid: e7098229a409fdfadb61c4db2892aded, type: 3}
+  - name: AnomalyHighPitchLong
+    sounds:
+    - {fileID: 8300000, guid: 43666ba6fd91f9a6abe6b72a9f3d36bd, type: 3}
   musicSource: {fileID: 7934640381745263177}
   sfxSource: {fileID: 2842162810629879099}
   sfxVeriationSource: {fileID: 1182675234243706577}

@@ -1,5 +1,6 @@
 using System;
 using LunarAnomaly.UI;
+using Unity.VisualScripting;
 using UnityEngine;
 
 	
@@ -12,7 +13,9 @@ namespace LunarAnomaly.Gameplay
 		// To ObjectiveManager
 		public static event Action<ProgressionStage> OnStageChanged;
 		// To TerminalInterfacePanel
-		public static event Action<bool> OnInterfaceLock;
+		public static event Action<bool> OnTerminalInterfaceLock;
+
+		[SerializeField] bool startWithAnomalyStage;
 
         void OnEnable()
         {
@@ -30,10 +33,19 @@ namespace LunarAnomaly.Gameplay
 
         void Start()
         {
+			// For skipping to anomaly stage objective
+			if (startWithAnomalyStage)
+			{
+				AdvanceStage(ProgressionStage.Anomaly);
+				HabitatController.OnTriggerZoneActive?.Invoke(HabitatPrompt.ExitHabitat, true);
+                HabitatController.OnHabitatUIUpdate?.Invoke(HabitatPrompt.ExitHabitat, true);
+				return;
+			}
+
             AdvanceStage(ProgressionStage.Intro);
 
 			if (CurrentStage == ProgressionStage.Intro) 
-				OnInterfaceLock?.Invoke(true);
+				OnTerminalInterfaceLock?.Invoke(true);
         }
 
 		void HandleConfirmed()
@@ -73,7 +85,7 @@ namespace LunarAnomaly.Gameplay
 			OnStageChanged?.Invoke(CurrentStage);
 
 			if (newStage != ProgressionStage.NoObjective)
-				OnInterfaceLock?.Invoke(false);
+				OnTerminalInterfaceLock?.Invoke(false);
 		}
     }
 }

@@ -77,3 +77,16 @@ MonoBehaviour:
 
       Final chapter coming
       soon'
+  - message: 15
+    notificationText: "Signal strength increasing. \nContinue to designated coordinates."
+  - message: 16
+    notificationText: "Unidentified interference detected. \nMaintain current heading.
+      \nDo not deviate."
+  - message: 17
+    notificationText: 'Signal origin confirmed. You are approaching the source.
+
+'
+  - message: 18
+    notificationText: We have been waiting.
+  - message: 19
+    notificationText: "Communications unavailable. \nAttempting reconnection."

@@ -50,7 +50,7 @@ namespace LunarAnomaly.Player
             OutpostController.OnLadderUsed += HandleLadderTeleport;
             OutpostRevealCinematic.OnOutpostCinematicTeleport += RequestTeleport;
             objectiveManager.OnUpdateRespawnPoint += UpdateRespawnPoint;
-            AnomalyManager.OnPlayerInactive += HandleInactive;
+            // AnomalyManager.OnPlayerInactive += HandleInactive;
         }
 
         void OnDisable()
@@ -60,7 +60,7 @@ namespace LunarAnomaly.Player
             OutpostController.OnLadderUsed -= HandleLadderTeleport;
             OutpostRevealCinematic.OnOutpostCinematicTeleport -= RequestTeleport;
             objectiveManager.OnUpdateRespawnPoint -= UpdateRespawnPoint;
-            AnomalyManager.OnPlayerInactive -= HandleInactive;
+            // AnomalyManager.OnPlayerInactive -= HandleInactive;
         }
 
         void Awake()

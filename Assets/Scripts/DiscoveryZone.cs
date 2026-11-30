@@ -5,15 +5,15 @@ using UnityEngine;
 namespace LunarAnomaly.Gameplay
 {
     public class DiscoveryZone : MonoBehaviour
-    {
-        public enum DiscoveryType { Habitat, Outpost, Anomaly }
-
+    {   
         [SerializeField] DiscoveryType discoveryType;
         
         bool triggerActive;
 
         // To HabitatController
-        public static event Action OnHabitatZoneEntered;        
+        public static event Action OnHabitatZoneEntered; 
+        // To AnomalyManager       
+        public static event Action<DiscoveryType> OnAnomalyZoneEntered;
 
         void OnTriggerEnter(Collider other)
         {       
@@ -36,8 +36,24 @@ namespace LunarAnomaly.Gameplay
                     triggerActive = false;
                     break;
 
-                case DiscoveryType.Anomaly:
-                    // Anomaly Logic
+                case DiscoveryType.AnomalyDistant:
+                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyDistant);
+                    triggerActive = false;
+                    break;
+                
+                case DiscoveryType.AnomalyMiddle:
+                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyMiddle);
+                    triggerActive = false;
+                    break;
+
+                case DiscoveryType.AnomalyStructure:
+                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyStructure);
+                    triggerActive = false;
+                    break;
+
+                case DiscoveryType.AnomalyActivate:
+                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyActivate);
+                    triggerActive = false;
                     break;
             }              
         }
@@ -47,4 +63,14 @@ namespace LunarAnomaly.Gameplay
             triggerActive = active;
         }
     }
+}
+
+public enum DiscoveryType 
+{ 
+    Habitat, 
+    Outpost, 
+    AnomalyDistant, 
+    AnomalyMiddle,
+    AnomalyStructure,
+    AnomalyActivate
 }

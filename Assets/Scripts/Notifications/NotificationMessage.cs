@@ -15,5 +15,10 @@ public enum NotificationMessage
     EndOfDemo,
     PriorityUpdate,
     AnomalyDetected,
-    InvestigateAnomaly
+    InvestigateAnomaly,
+    AnomalySignalIncrease,
+    InterferenceDetected,
+    SignalOrigin,
+    WeHaveBeenWaiting,
+    CommunicationLost
 }

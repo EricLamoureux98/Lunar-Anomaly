@@ -148,7 +148,12 @@ namespace LunarAnomaly
 		Pnumatic,
 		DoorClick,
 		ItemPlace,
-		AlienClick
+		AlienClick,
+		WardNothingHere,
+		WardLetItSeeYou,
+		Voices,
+		AnomalyHighPitchShort,
+		AnomalyHighPitchLong
 	}
 
 	[Serializable]
