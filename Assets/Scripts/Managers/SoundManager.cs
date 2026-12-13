@@ -153,7 +153,8 @@ namespace LunarAnomaly
 		WardLetItSeeYou,
 		Voices,
 		AnomalyHighPitchShort,
-		AnomalyHighPitchLong
+		AnomalyHighPitchLong,
+		AnomalayStartHum
 	}
 
 	[Serializable]

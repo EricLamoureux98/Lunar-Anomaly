@@ -37,22 +37,27 @@ namespace LunarAnomaly.Gameplay
                     break;
 
                 case DiscoveryType.AnomalyDistant:
-                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyDistant);
+                    OnAnomalyZoneEntered?.Invoke(discoveryType);
                     triggerActive = false;
                     break;
                 
                 case DiscoveryType.AnomalyMiddle:
-                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyMiddle);
+                    OnAnomalyZoneEntered?.Invoke(discoveryType);
                     triggerActive = false;
                     break;
 
                 case DiscoveryType.AnomalyStructure:
-                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyStructure);
+                    OnAnomalyZoneEntered?.Invoke(discoveryType);
                     triggerActive = false;
                     break;
 
                 case DiscoveryType.AnomalyActivate:
-                    OnAnomalyZoneEntered?.Invoke(DiscoveryType.AnomalyActivate);
+                    OnAnomalyZoneEntered?.Invoke(discoveryType);
+                    triggerActive = false;
+                    break;
+
+                case DiscoveryType.AnomalyReaction:
+                    OnAnomalyZoneEntered?.Invoke(discoveryType);
                     triggerActive = false;
                     break;
             }              
@@ -72,5 +77,6 @@ public enum DiscoveryType
     AnomalyDistant, 
     AnomalyMiddle,
     AnomalyStructure,
-    AnomalyActivate
+    AnomalyActivate,
+    AnomalyReaction
 }

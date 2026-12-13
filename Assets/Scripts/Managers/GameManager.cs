@@ -46,7 +46,7 @@ namespace LunarAnomaly
 		// Called from Menu Button
 		public void PlayGame()
 		{
-			SceneManager.LoadScene(1);
+			LoadGameLevelScene();
 			ChangeState(GameState.Playing);
 		}
 
@@ -75,11 +75,22 @@ namespace LunarAnomaly
 				ChangeState(GameState.Paused);
 		}
 
-		// Called from Menu Button & AnomalyManager
+		// Called from Menu Button & Demo
 		public void ReturnToMainMenu()
 		{
 			SceneManager.LoadScene(0);
 			ChangeState(GameState.MainMenu);
+		}
+
+		// Called from AnomalyController
+		public void LoadAnomalyVoidScene()
+		{
+			SceneManager.LoadScene(2);
+		}
+
+		void LoadGameLevelScene()
+		{
+			SceneManager.LoadScene(1);
 		}
 
 		public void ChangeState(GameState newState)

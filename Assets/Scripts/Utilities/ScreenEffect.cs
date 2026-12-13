@@ -70,8 +70,8 @@ namespace LunarAnomaly.UI
                     break;
 
                 case ScreenEffectType.ShortBlink:
-                    fadeInDuration = 0.1f;
-                    holdDuration = 0.2f;
+                    fadeInDuration = 0.05f;
+                    holdDuration = 0.15f;
                     fadeOutDuration = 0.5f;
                     break;
 

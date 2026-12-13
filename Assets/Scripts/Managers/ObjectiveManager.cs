@@ -44,7 +44,7 @@ namespace LunarAnomaly.Gameplay
             HabitatController.OnHabitatProgress += AdvanceObjective;
             // MiningManager.OnSamplesCarriedChanged += UpdateProgress;
             MiningManager.OnDepositProgressChanged += HandleMiningProgress;
-            AnomalyManager.OnAnomalyProgress += AdvanceObjective;
+            AnomalyController.OnAnomalyProgress += AdvanceObjective;
         }
 
         void OnDisable()
@@ -55,7 +55,7 @@ namespace LunarAnomaly.Gameplay
             HabitatController.OnHabitatProgress -= AdvanceObjective;
             // MiningManager.OnSamplesCarriedChanged -= UpdateProgress;
             MiningManager.OnDepositProgressChanged -= HandleMiningProgress;
-            AnomalyManager.OnAnomalyProgress -= AdvanceObjective;
+            AnomalyController.OnAnomalyProgress -= AdvanceObjective;
         }
 
         void Start()

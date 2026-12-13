@@ -3,12 +3,12 @@ using System.Collections;
 using LunarAnomaly;
 using LunarAnomaly.Gameplay;
 using LunarAnomaly.UI;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class AnomalyManager : MonoBehaviour
+public class AnomalyController : MonoBehaviour
 {
     [SerializeField] ScreenEffect screenEffect;
+    [SerializeField] Animator anomalyAnim;
 
     [SerializeField] Transform anomalyLocation;
     [SerializeField] DiscoveryZone distantDiscoveryZone;
@@ -16,7 +16,8 @@ public class AnomalyManager : MonoBehaviour
     [SerializeField] DiscoveryZone structureDiscoveryZone;
     [SerializeField] DiscoveryZone audioDiscoveryZone;
 
-    [SerializeField] GameObject anomalyObject;
+    [SerializeField] GameObject anomalyModels;
+    // [SerializeField] GameObject anomalyCenterObject;
 
     Coroutine startAnomalyRoutine;
     Coroutine discoverAnomalyRoutine;
@@ -26,35 +27,44 @@ public class AnomalyManager : MonoBehaviour
     bool anomalyStructureActive;
     bool anomalyInteriorActive;
 
-    public bool AnomalyManagerActive { get; private set; }
+    public bool AnomalyControllerActive { get; private set; }
 
     // To WaypointManager
     public static event Action<Transform> OnUpdateWaypointTarget;
     public static event Action<bool> OnUpdateWaypointActive;
     // To ObjectiveManager
     public static event Action<ProgressionStage> OnAnomalyProgress;
+    // To AnomalyTriggerZone
+    public static event Action<bool> OnAnomalyTriggerZoneActive;
 
     void OnEnable()
     {
         ObjectiveManager.OnBeginAnomalyObjective += BeginAnomalyObjective;
         DiscoveryZone.OnAnomalyZoneEntered += OnAnomalyZoneEntered;
+        AnomalyTriggerZone.OnAnomalyInteract += AnomalyInteraction;
     }
 
     void OnDisable()
     {
         ObjectiveManager.OnBeginAnomalyObjective -= BeginAnomalyObjective;
         DiscoveryZone.OnAnomalyZoneEntered -= OnAnomalyZoneEntered;
+        AnomalyTriggerZone.OnAnomalyInteract -= AnomalyInteraction;
+    }
+
+    void Start()
+    {
+        anomalyModels.SetActive(false);
     }
 
     void BeginAnomalyObjective()
     {     
-        if (startAnomalyRoutine == null && !AnomalyManagerActive)
+        if (startAnomalyRoutine == null && !AnomalyControllerActive)
             startAnomalyRoutine = StartCoroutine(StartAnomalyObjectiveRoutine());
     }
 
     IEnumerator StartAnomalyObjectiveRoutine()
     {
-        AnomalyManagerActive = true;
+        AnomalyControllerActive = true;
 
         TerminalUI.OnRequestNotification(NotificationMessage.PriorityUpdate);
         
@@ -79,7 +89,7 @@ public class AnomalyManager : MonoBehaviour
 
     public void OnAnomalyZoneEntered(DiscoveryType zone)
     {
-        if (!AnomalyManagerActive) return;
+        if (!AnomalyControllerActive) return;
 
         switch (zone)
         {
@@ -122,44 +132,53 @@ public class AnomalyManager : MonoBehaviour
         screenEffect.PlayScreenEffect(ScreenEffectType.ShortToWhite);
         SoundManager.PlaySound(SoundType.AnomalyHighPitchShort);
         yield return new WaitForSeconds(0.15f);
-        anomalyObject.SetActive(true);
+        anomalyModels.SetActive(true);
 
         // Anomaly gone
         yield return new WaitForSeconds(0.3f);
         screenEffect.PlayScreenEffect(ScreenEffectType.ShortBlink);
         yield return new WaitForSeconds(0.15f);
-        anomalyObject.SetActive(false);
+        anomalyModels.SetActive(false);
 
         // Second Glimpse of Anomaly
-        yield return new WaitForSeconds(4.5f);
-        screenEffect.PlayScreenEffect(ScreenEffectType.ShortToWhite);
+        // yield return new WaitForSeconds(4.5f);
+        // screenEffect.PlayScreenEffect(ScreenEffectType.ShortToWhite);
         // yield return new WaitForSeconds(0.15f);
         // anomalyObject.SetActive(true);
 
         // Anomaly gone
-        yield return new WaitForSeconds(1.25f);
-        screenEffect.PlayScreenEffect(ScreenEffectType.ShortBlink);
+        // yield return new WaitForSeconds(1.25f);
+        // screenEffect.PlayScreenEffect(ScreenEffectType.ShortBlink);
         // yield return new WaitForSeconds(0.15f);
         // anomalyObject.SetActive(false);
 
         // Anomaly is back
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(6f);
         screenEffect.PlayScreenEffect(ScreenEffectType.LongToWhite);
         SoundManager.PlaySound(SoundType.AnomalyHighPitchLong);        
         yield return new WaitForSeconds(0.25f);
-        anomalyObject.SetActive(true);
+        anomalyModels.SetActive(true);
+
+        yield return new WaitForSeconds(1f);
+        SoundManager.PlaySound(SoundType.Voices, 0.2f);
 
         anomalyStructureActive = true;
+        OnAnomalyTriggerZoneActive?.Invoke(true);
     }
 
     IEnumerator AnomalyWakeUp()
     {
         if (!anomalyStructureActive) Debug.Log("Anomaly structure not ready");
-        yield return new WaitUntil(() => anomalyStructureActive);
+        yield return new WaitUntil(() => anomalyStructureActive); // <-- Make this smarter
 
-        SoundManager.PlaySound(SoundType.Voices, 0.2f);
+        // SoundManager.PlaySound(SoundType.Voices, 0.2f);
+
+        SoundManager.PlaySound(SoundType.AnomalayStartHum);
+        yield return new WaitForSeconds (1f);
+        anomalyAnim.SetBool("IsAwake", true);
+
         
-        yield return new WaitForSeconds(6f);
+        yield return new WaitForSeconds(4f);
 
         if (wardAudioRoutine == null)
             wardAudioRoutine = StartCoroutine(AnomalyWardAudio());
@@ -179,5 +198,10 @@ public class AnomalyManager : MonoBehaviour
         yield return new WaitForSeconds(9f);
 
         SoundManager.PlaySound(SoundType.WardLetItSeeYou, 0.15f);
+    }
+
+    void AnomalyInteraction()
+    {
+        GameManager.Instance.LoadAnomalyVoidScene();
     }
 }

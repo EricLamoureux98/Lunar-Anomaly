@@ -177,6 +177,9 @@ MonoBehaviour:
   - name: AnomalyHighPitchLong
     sounds:
     - {fileID: 8300000, guid: 43666ba6fd91f9a6abe6b72a9f3d36bd, type: 3}
+  - name: AnomalayStartHum
+    sounds:
+    - {fileID: 8300000, guid: cd28e6cf65518270f9f4947ec95b711c, type: 3}
   musicSource: {fileID: 7934640381745263177}
   sfxSource: {fileID: 2842162810629879099}
   sfxVeriationSource: {fileID: 1182675234243706577}
