@@ -27,11 +27,13 @@ namespace LunarAnomaly.Player
         float currentSensitivity;
 
         bool cursorUnlocked;
+        bool cameraLocked;
 
         void OnEnable()
         {
             UIManager.OnCursorUnlock += UpdateCursorLock;
             OutpostUI.OnLogShown += UpdateCursorLock;
+            AnomalyVoidController.OnLockMouse += LockCamera;
             OutpostRevealCinematic.OnSilhouetteSensitivity += CinematicSensitivity;
         }
 
@@ -39,6 +41,7 @@ namespace LunarAnomaly.Player
         {
             UIManager.OnCursorUnlock -= UpdateCursorLock;
             OutpostUI.OnLogShown -= UpdateCursorLock;
+            AnomalyVoidController.OnLockMouse -= LockCamera;
             OutpostRevealCinematic.OnSilhouetteSensitivity -= CinematicSensitivity;
         }
 
@@ -80,13 +83,13 @@ namespace LunarAnomaly.Player
             {
                 Cursor.lockState = CursorLockMode.Confined;
                 Cursor.visible = true;
-            }
-            
+            }            
         }        
 
         void HandleLook()
         {
             if (cursorUnlocked) return;
+            if (cameraLocked) return;
 
             float mouseX = lookInput.x * currentSensitivity;
             float mouseY = lookInput.y * currentSensitivity;            
@@ -96,6 +99,11 @@ namespace LunarAnomaly.Player
             xRotation -= mouseY;
             xRotation = Mathf.Clamp(xRotation, -maxLookAngle, maxLookAngle);
             vision.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
+        }
+
+        void LockCamera(bool locked)
+        {
+            cameraLocked = locked;
         }
 
         void CinematicSensitivity(bool enabled)

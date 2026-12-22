@@ -1,36 +1,42 @@
 using System.Collections;
 using UnityEngine;
 
-public class AnomalySIlhouetteBehavior : MonoBehaviour
+public class AnomalySilhouetteBehavior : MonoBehaviour
 {
 
     [SerializeField] Transform helmetPos;
     [SerializeField] Transform playerPos;
+    // [SerializeField] Animator anim;
 
     [SerializeField] float rotationSpeed = 25f;
 
     Transform currentTarget;
     public bool LookAtPlayer; // For Debugging
+    public bool LookAtHelmet;
+    
 
     void Start()
-    {
+    {        
         currentTarget = helmetPos;
-        LookAtObject(helmetPos);
+        LookAtObject(helmetPos);        
     }
 
     void Update()
     {
+        // This shoud not be in update
         if (LookAtPlayer)
         {
             StartCoroutine(LookAtNewObject(playerPos));
             LookAtPlayer = false;
         }
-        // else
+
+        // if (LookAtHelmet)
         // {
         //     LookAtObject(helmetPos);
-            
         // }
     }
+
+    
 
     // Add a lerp for look change
     // Maybe Coroutine
