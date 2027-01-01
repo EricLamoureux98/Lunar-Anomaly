@@ -37,8 +37,8 @@ namespace LunarAnomaly.UI
         [SerializeField] Button notifButton;
 
         bool interfaceLocked;
-
         bool interfaceOpen;
+        bool firstBoot = true;
         
         //int samplesDelivered;
         //bool sampleObjectiveComplete;		
@@ -69,6 +69,11 @@ namespace LunarAnomaly.UI
 
         protected override void OnPanelShown()
         {
+            if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+            {
+                HandleGameSession();
+                return;
+            }
             interfaceOpen = true;
             terminalUpdateText.UpdateCurrentTextBox(currentTextBox);
 			terminalController.RequestCurrentMessage();
@@ -84,6 +89,23 @@ namespace LunarAnomaly.UI
                 OnDisableTerminalTextbox?.Invoke();
                 interfaceOpen = false;
             }
+        }
+
+        void Start()
+        {         
+            if (firstBoot)
+            {
+                contentPanel.alpha = 1f;
+                firstBoot = false;
+            }
+        }
+
+        void HandleGameSession()
+        {
+            HandleInterfaceLock(false);
+            proceedButton.SetActive(false);
+            OnStartingAirlockNotification?.Invoke();
+            HandleNotificationButton();
         }
 
         public void HandleNotificationButton()

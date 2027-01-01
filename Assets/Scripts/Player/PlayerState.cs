@@ -17,6 +17,7 @@ namespace LunarAnomaly.Player
         [Header("Repsawn Points")]
         [SerializeField] Transform habitatRespawnPoint;
         [SerializeField] Transform outpostRespawnPoint;
+        [SerializeField] Transform anomalyRespawnPoint;
         Transform currentRespawnPoint;
 
         [SerializeField] float oxygenGracePeriod = 3f;
@@ -46,7 +47,7 @@ namespace LunarAnomaly.Player
         void OnEnable()
         {
             Oxygen.OnOxygenDepleted += OnOxygenDepleted;
-            SanityManager.OnInsanity += HandleInsanity;
+            // SanityManager.OnInsanity += HandleInsanity;
             OutpostController.OnLadderUsed += HandleLadderTeleport;
             OutpostRevealCinematic.OnOutpostCinematicTeleport += RequestTeleport;
             objectiveManager.OnUpdateRespawnPoint += UpdateRespawnPoint;
@@ -56,7 +57,7 @@ namespace LunarAnomaly.Player
         void OnDisable()
         {
             Oxygen.OnOxygenDepleted -= OnOxygenDepleted;
-            SanityManager.OnInsanity -= HandleInsanity;
+            // SanityManager.OnInsanity -= HandleInsanity;
             OutpostController.OnLadderUsed -= HandleLadderTeleport;
             OutpostRevealCinematic.OnOutpostCinematicTeleport -= RequestTeleport;
             objectiveManager.OnUpdateRespawnPoint -= UpdateRespawnPoint;
@@ -64,10 +65,7 @@ namespace LunarAnomaly.Player
         }
 
         void Awake()
-        {
-            if (GameManager.Instance)
-                GameManager.Instance.RegisterPlayer(gameObject);
-                
+        {              
             oxygen = GetComponent<Oxygen>();            
             
             rb = GetComponent<Rigidbody>();
@@ -77,6 +75,14 @@ namespace LunarAnomaly.Player
         void Start()
         {
             EnterState(PlayerCurrentState.Alive);
+
+            if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+            {
+                UpdateRespawnPoint(RespawnPoint.Anomaly);
+                HandleRespawn();
+                return;
+            }
+
             UpdateRespawnPoint(RespawnPoint.Habitat);
 
             if (respawnInHabitat) HandleRespawn();
@@ -103,6 +109,10 @@ namespace LunarAnomaly.Player
                 
                 case RespawnPoint.Outpost:
                     currentRespawnPoint = outpostRespawnPoint;
+                    break;
+
+                case RespawnPoint.Anomaly:
+                    currentRespawnPoint = anomalyRespawnPoint;
                     break;
             }
         }

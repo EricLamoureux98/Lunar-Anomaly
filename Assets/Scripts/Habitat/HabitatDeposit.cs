@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using LunarAnomaly;
 using LunarAnomaly.Gameplay;
-using NUnit.Framework.Constraints;
 using TMPro;
 using UnityEngine;
 
@@ -52,6 +51,12 @@ public class HabitatDeposit : MonoBehaviour
 
     void Start()
     {
+        if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+        {
+            SetAnalyserLight(true);
+            return;
+        }
+
         startingDepositText = depositText.text;
         startingColour = depositText.color;
     }

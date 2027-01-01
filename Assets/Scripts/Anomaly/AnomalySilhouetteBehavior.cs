@@ -3,49 +3,78 @@ using UnityEngine;
 
 public class AnomalySilhouetteBehavior : MonoBehaviour
 {
-
-    [SerializeField] Transform helmetPos;
+    [SerializeField] Transform silhouettePos;
     [SerializeField] Transform playerPos;
+    SpriteRenderer spriteRenderer;
     // [SerializeField] Animator anim;
 
     [SerializeField] float rotationSpeed = 25f;
 
     Transform currentTarget;
-    public bool LookAtPlayer; // For Debugging
-    public bool LookAtHelmet;
-    
 
+    void OnEnable()
+    {
+        AnomalyVoidController.OnTurnToPlayer += StartLookAtPlayer;
+        AnomalyVoidController.OnDisableSpectators += DisableSpectator;
+    }
+
+    void OnDisable()
+    {
+        AnomalyVoidController.OnTurnToPlayer -= StartLookAtPlayer;
+        AnomalyVoidController.OnDisableSpectators -= DisableSpectator;
+    }
+
+    void Awake()
+    {
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+    }
     void Start()
     {        
-        currentTarget = helmetPos;
-        LookAtObject(helmetPos);        
+        currentTarget = silhouettePos;
+        LookAtObject(silhouettePos);  
+        StartCoroutine(RandomFadeIn());
     }
 
-    void Update()
+    IEnumerator RandomFadeIn()
     {
-        // This shoud not be in update
-        if (LookAtPlayer)
+        float waitTime = Random.Range(2.5f, 5f);
+
+        yield return new WaitForSeconds(waitTime);
+
+        if (spriteRenderer != null) 
+            StartCoroutine(FadeInSilhouetteRoutine()); 
+    }
+
+    IEnumerator FadeInSilhouetteRoutine()
+    {
+        Color notVisible = spriteRenderer.color;
+        Color visible = notVisible;
+        visible.a = 1f;
+
+        float duration = 1.5f;
+        float timer = 0f;
+        
+        while (timer < duration)
         {
-            StartCoroutine(LookAtNewObject(playerPos));
-            LookAtPlayer = false;
+            timer += Time.deltaTime;
+            spriteRenderer.color = Color.Lerp(notVisible, visible, timer);
+            yield return null;				
         }
 
-        // if (LookAtHelmet)
-        // {
-        //     LookAtObject(helmetPos);
-        // }
+        yield break;
     }
 
-    
-
-    // Add a lerp for look change
-    // Maybe Coroutine
     void LookAtObject(Transform target)
     {
         if (target == null) return;
         
         currentTarget = target;
         transform.LookAt(currentTarget);
+    }
+
+    void StartLookAtPlayer()
+    {
+        StartCoroutine(LookAtNewObject(playerPos));
     }
 
     IEnumerator LookAtNewObject(Transform target)
@@ -65,15 +94,8 @@ public class AnomalySilhouetteBehavior : MonoBehaviour
         currentTarget = playerPos;
     }
 
-    // void LookAtNewObject(Transform target)
-    // {
-    //     if (target == null) return;
-
-    //     Vector3 direction = target.position - currentTarget.position;
-    //     Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-    //     transform.rotation = Quaternion.RotateTowards(currentTarget.rotation, targetRotation, 90f * Time.deltaTime);
-
-    //     currentTarget = playerPos;
-    // }
+    void DisableSpectator()
+    {
+        gameObject.SetActive(false);
+    }
 }

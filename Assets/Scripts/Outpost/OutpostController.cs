@@ -26,11 +26,11 @@ namespace LunarAnomaly.Gameplay
 		OutpostAirlock outpostAirlock;	
 		OutpostUI outpostUI;
 
-		[SerializeField] bool debugIsPowered;
-		public bool outpostActive { get; private set; }
+		// [SerializeField] bool debugIsPowered;
+		public bool OutpostActive { get; private set; }
 		bool isPowered;
-		public bool dishEnabled; // For testing
-		public bool isRepaired; // For testing
+		bool dishEnabled; 
+		bool isRepaired; 
 		bool powerBoxOpen;
 		bool logViewed;
 
@@ -69,15 +69,24 @@ namespace LunarAnomaly.Gameplay
 			ObjectiveManager.OnObjectiveProgressed -= HandleObjectiveStage;
         }
 
-        void Update()
+        // void Update()
+        // {
+        //     if (debugIsPowered && !isPowered)
+        // 	{
+        // 		HandleInteract(OutpostPrompt.TurnOnPower);
+        // 	}
+        // }
+
+        void Start()
         {
-            if (debugIsPowered && !isPowered)
+            if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
 			{
-				HandleInteract(OutpostPrompt.TurnOnPower);
+				DisableOutpost();
+				return;
 			}
         }
 
-		void HandleObjectiveStage(ProgressionStage stage, int index)
+        void HandleObjectiveStage(ProgressionStage stage, int index)
 		{
 			if (stage != ProgressionStage.OutpostObjective) return;
 
@@ -247,13 +256,13 @@ namespace LunarAnomaly.Gameplay
 
 		void TryActivateOutpost()
 		{
-			if (isPowered && !outpostActive)
+			if (isPowered && !OutpostActive)
 			{
 				SoundManager.PlaySound(SoundType.OutpostButton, 1f);
 				lightFlicker.StartFlicker(1.5f);
 
 				OnOutpostAdvanced?.Invoke(ProgressionStage.OutpostObjective);
-				outpostActive = true;
+				OutpostActive = true;
 				bigButtonAnim.SetBool("IsPressed", true);
 				OnOutpostUIUpdate?.Invoke(OutpostPrompt.ActivateOutpost, false);
 
@@ -266,7 +275,7 @@ namespace LunarAnomaly.Gameplay
 
 		void DisableOutpost()
 		{
-			outpostActive = false;
+			OutpostActive = false;
 			isPowered = false;
 
 			OnOutpostHideAllUI?.Invoke();

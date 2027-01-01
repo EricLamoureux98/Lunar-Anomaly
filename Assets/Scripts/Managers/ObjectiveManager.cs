@@ -12,6 +12,7 @@ namespace LunarAnomaly.Gameplay
         [SerializeField] ObjectiveSO miningSO;
         [SerializeField] ObjectiveSO noObjectiveSO;
         [SerializeField] ObjectiveSO anomalySO;
+        [SerializeField] ObjectiveSO outroSO;
 
         int currentObjectiveIndex;
         int currentProgress;
@@ -60,11 +61,13 @@ namespace LunarAnomaly.Gameplay
 
         void Start()
         {
-            UpdateObjective(ProgressionStage.Intro);
+            if (!GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+                UpdateObjective(ProgressionStage.Intro);
         }
 
         void UpdateObjective(ProgressionStage newStage)
         {
+            if (newStage != ProgressionStage.Outro && GameManager.Instance.CurrentSession.HasVisitedAnomaly) return;
             switch (newStage)
             {
                 case ProgressionStage.Intro:
@@ -95,6 +98,11 @@ namespace LunarAnomaly.Gameplay
                     if (anomalySO == null) return;
                     PrepareNewStage(ProgressionStage.Anomaly, anomalySO);
                     OnBeginAnomalyObjective?.Invoke();
+                    break;
+
+                case ProgressionStage.Outro:
+                    if (outroSO == null) return;
+                    PrepareNewStage(ProgressionStage.Outro, outroSO);
                     break;
             }
         }

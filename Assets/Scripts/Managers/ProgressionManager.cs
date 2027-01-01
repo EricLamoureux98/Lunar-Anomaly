@@ -1,6 +1,5 @@
 using System;
 using LunarAnomaly.UI;
-using Unity.VisualScripting;
 using UnityEngine;
 
 	
@@ -34,6 +33,23 @@ namespace LunarAnomaly.Gameplay
         void Start()
         {
 			// For skipping to anomaly stage objective
+			DebugAnomalyStage();
+
+			if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+			{
+				AdvanceStage(ProgressionStage.Outro);
+				return;
+			}
+
+			// Dec 26 - not sure if this is needed
+            // AdvanceStage(ProgressionStage.Intro);
+
+			if (CurrentStage == ProgressionStage.Intro) 
+				OnTerminalInterfaceLock?.Invoke(true);
+        }
+
+		void DebugAnomalyStage()
+		{
 			if (startWithAnomalyStage)
 			{
 				AdvanceStage(ProgressionStage.Anomaly);
@@ -41,12 +57,7 @@ namespace LunarAnomaly.Gameplay
                 HabitatController.OnHabitatUIUpdate?.Invoke(HabitatPrompt.ExitHabitat, true);
 				return;
 			}
-
-            AdvanceStage(ProgressionStage.Intro);
-
-			if (CurrentStage == ProgressionStage.Intro) 
-				OnTerminalInterfaceLock?.Invoke(true);
-        }
+		}
 
 		void HandleConfirmed()
 		{

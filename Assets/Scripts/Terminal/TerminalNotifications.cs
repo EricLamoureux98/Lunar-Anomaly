@@ -31,6 +31,7 @@ public class TerminalNotifications : MonoBehaviour
 
     void SetActive(bool active)
     {
+        Debug.Log("SetActive");
         if (blinkCoroutine != null) return;
 
         if (active)
@@ -47,6 +48,7 @@ public class TerminalNotifications : MonoBehaviour
 
     void CreateAirlockNotification()
     {
+        Debug.Log("Create Airlock Notification");
         notificationPrefab = Instantiate(notificationPrefab, notificationContainer);
         TextMeshProUGUI text = notificationPrefab.GetComponentInChildren<TextMeshProUGUI>();
         

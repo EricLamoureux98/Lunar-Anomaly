@@ -2,6 +2,7 @@ using System;
 using LunarAnomaly;
 using LunarAnomaly.Gameplay;
 using LunarAnomaly.UI;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class HabitatController : MonoBehaviour
@@ -38,6 +39,15 @@ public class HabitatController : MonoBehaviour
         //discoveryZone = GetComponentInChildren<DiscoveryZone>();
     }
 
+    void Start()
+    {
+        if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+        {
+            HandleCurrentSession();
+            return;
+        }
+    }
+
     void OnEnable()
     {
         HabitatTriggerZone.OnInteract += HandleInteract;
@@ -50,6 +60,19 @@ public class HabitatController : MonoBehaviour
         HabitatTriggerZone.OnInteract -= HandleInteract;
         DiscoveryZone.OnHabitatZoneEntered -= PrepareMiningObjective;
         TerminalInterfacePanel.OnIntroProceed -= PrepareWrenchObjective;
+    }
+
+    void HandleCurrentSession()
+    {
+        firstTimeExit = false;
+        ObjectiveManager.OnToolActive?.Invoke(ToolType.repairTool, true);
+        ObjectiveManager.OnToolActive?.Invoke(ToolType.pickaxe, true);
+        OnTriggerZoneActive?.Invoke(HabitatPrompt.ExitHabitat, true);
+        OnHabitatUIUpdate?.Invoke(HabitatPrompt.ExitHabitat, true);
+        wrenchObj.SetActive(false);
+        pickaxeObj.SetActive(false);
+        OnUpdateWaypointTarget?.Invoke(gameObject.transform);
+        OnUpdateWaypointActive?.Invoke(true);
     }
 
     void HandleInteract(HabitatPrompt prompt)

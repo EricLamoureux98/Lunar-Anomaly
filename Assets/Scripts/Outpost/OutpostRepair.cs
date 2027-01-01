@@ -15,7 +15,7 @@ namespace LunarAnomaly.Gameplay
         // To ObjectiveManager - Used in PipeValve & SolarPanel & OutpostDiscoveryZone
         public static Action<ProgressionStage> OnOutpostProgress;
 
-		public static event Action OnSolarPanelRepaired;
+		// public static event Action OnSolarPanelRepaired; - removed Dec 31. Not being used
 
         void OnEnable()
         {
@@ -36,7 +36,7 @@ namespace LunarAnomaly.Gameplay
 		void HandleNodeRepaired(RepairNode node)
 		{
 			// There is only the solar panel to repair at this point
-            OnSolarPanelRepaired?.Invoke();
+            // OnSolarPanelRepaired?.Invoke();
 
 			// repairedCount++;
 

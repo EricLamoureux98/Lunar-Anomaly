@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class HabitatSilhouetteAirlockCinematic : MonoBehaviour
 {
-    [SerializeField] AnomalyController anomalyManager;
+    [SerializeField] AnomalyController anomalyController;
     [SerializeField] ScreenEffect screenEffect;
     [SerializeField] GameObject silhouetteObj;
     // [SerializeField] float rotationTime = 2f;
@@ -15,7 +15,7 @@ public class HabitatSilhouetteAirlockCinematic : MonoBehaviour
     Coroutine blinkSilhouetteRoutine;
 
     // To PlayerState - Not currently used
-    public static event Action OnPlayerInactive;
+    // public static event Action OnPlayerInactive;
 
     void OnEnable()
     {
@@ -29,7 +29,7 @@ public class HabitatSilhouetteAirlockCinematic : MonoBehaviour
 
     void TryShowSilhouette()
     {
-        if (anomalyManager.AnomalyControllerActive && blinkSilhouetteRoutine == null)
+        if (anomalyController.AnomalyControllerActive && blinkSilhouetteRoutine == null)
         {
             blinkSilhouetteRoutine = StartCoroutine(BlinkSilhouetteRoutine());
         }

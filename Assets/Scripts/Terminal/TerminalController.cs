@@ -48,6 +48,7 @@ namespace LunarAnomaly.Gameplay
 
         public void RequestCurrentMessage()
         {
+            // Debug.Log("TC Request message");
             OnTerminalMessage?.Invoke(currentTerminalEntry);
         }
 

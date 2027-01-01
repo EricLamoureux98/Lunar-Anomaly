@@ -31,7 +31,7 @@ namespace LunarAnomaly.Gameplay
 		// To SilhouetteManager - Used in Silhouette
 		public static Action OnSilhouetteRequest;		
 		// To PlayerState
-		public static event Action OnInsanity;
+		// public static event Action OnInsanity;
 
 		 void OnEnable()
         {

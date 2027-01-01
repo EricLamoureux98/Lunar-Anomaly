@@ -23,6 +23,19 @@ namespace LunarAnomaly.Gameplay
         void OnEnable() => OutpostTriggerZone.OnInteract += HandleInteract;
         void OnDisable() => OutpostTriggerZone.OnInteract -= HandleInteract;
 
+        void Start()
+        {
+            if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+			{
+				Destroy(brokenValve);
+                Destroy(playerHoldingValve);
+                brokenPipe.SetActive(false);
+                repairedPipe.SetActive(true);
+                OutpostController.OnTriggerZoneActive?.Invoke(OutpostPrompt.TurnValve, false);
+                OutpostController.OnOutpostUIUpdate?.Invoke(OutpostPrompt.TurnValve, false);
+			}
+        }
+
         void HandleInteract(OutpostPrompt prompt)
         {
             switch (prompt)

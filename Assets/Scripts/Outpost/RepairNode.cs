@@ -21,6 +21,14 @@ namespace LunarAnomaly.Gameplay
 
         void Start()
         {
+			if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+			{
+				canBeRepaired = false;
+				brokenPrefab.SetActive(false);
+				repairedPrefab.SetActive(true);
+				return;
+			}
+			
             canBeRepaired = true;
         }
 

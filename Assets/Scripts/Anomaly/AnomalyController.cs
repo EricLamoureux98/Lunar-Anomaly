@@ -25,7 +25,7 @@ public class AnomalyController : MonoBehaviour
     Coroutine wardAudioRoutine;
 
     bool anomalyStructureActive;
-    bool anomalyInteriorActive;
+    // bool anomalyInteriorActive;
 
     public bool AnomalyControllerActive { get; private set; }
 
@@ -54,6 +54,11 @@ public class AnomalyController : MonoBehaviour
     void Start()
     {
         anomalyModels.SetActive(false);
+
+        // if (GameManager.Instance.CurrentSession.HasVisitedAnomaly)
+        // {
+        //     // Initialize
+        // }
     }
 
     void BeginAnomalyObjective()

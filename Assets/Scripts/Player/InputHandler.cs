@@ -16,6 +16,8 @@ namespace LunarAnomaly.Input
         // To PlayerState
         public static event Action OnCloseUI;
         public static event Action OnTextSpeedup;
+        // To Flashlight
+        public static event Action OnFlashlightPressed;
 
         public void Look(InputAction.CallbackContext context)
         {
@@ -58,6 +60,12 @@ namespace LunarAnomaly.Input
         {
             if (context.performed)
                 OnInteractPressed?.Invoke();
+        }
+
+        public void Flashlight(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+                OnFlashlightPressed?.Invoke();
         }
 
         // public void PausePressed

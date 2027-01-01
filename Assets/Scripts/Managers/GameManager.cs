@@ -7,9 +7,10 @@ namespace LunarAnomaly
 {
 	public class GameManager : MonoBehaviour
 	{
-		[SerializeField] GameObject playerObject;
+		// GameObject playerObject;
 		
 		public static GameManager Instance { get; private set; }
+		public GameSession CurrentSession { get; private set; }
 
 		public GameState CurrentState => gameState; 
 		GameState gameState;
@@ -30,6 +31,7 @@ namespace LunarAnomaly
 			{
 				transform.SetParent(null); // Make it root to prevent warning
 				DontDestroyOnLoad(gameObject);					
+				CurrentSession = new GameSession();
 			}
 
 			if (SceneManager.GetActiveScene().buildIndex == 0)
@@ -38,10 +40,10 @@ namespace LunarAnomaly
 				ChangeState(GameState.Playing);
 		}
 
-		public void RegisterPlayer(GameObject player)
-		{
-			playerObject = player;
-		}
+		// public void RegisterPlayer(GameObject player) // Dec 25 - IDK if this is needed anymore
+		// {
+		// 	playerObject = player;
+		// }
 
 		// Called from Menu Button
 		public void PlayGame()
@@ -88,7 +90,8 @@ namespace LunarAnomaly
 			SceneManager.LoadScene(2);
 		}
 
-		void LoadGameLevelScene()
+		// Called from AnomalyController
+		public void LoadGameLevelScene()
 		{
 			SceneManager.LoadScene(1);
 		}
